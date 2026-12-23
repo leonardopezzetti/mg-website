@@ -4,8 +4,8 @@ Sito personale di Maira Gironi, neurologa a Milano. Due versioni, entrambe in it
 
 | Cartella | Stile |
 | --- | --- |
-| [`v1/`](v1/) | Minimale e chiara, pensata per il telefono |
-| [`v2/`](v2/) | Cervello e risonanze in falso colore, animata, pensata per il desktop |
+| A: [`v1/`](v1/) | Minimale e chiara, pensata per il telefono |
+| B: [`v2/`](v2/) | Cervello e risonanze in falso colore, animata, pensata per il desktop |
 
 Ogni versione è un solo file, `index.html`, che non carica nulla da fuori: si apre con un doppio clic e si pubblica così com'è. L'`index.html` nella radice è la pagina da cui si aprono entrambe.
 

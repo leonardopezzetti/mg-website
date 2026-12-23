@@ -22,17 +22,14 @@
   .dock i { width:1px; height:18px; background:var(--line); }
   .dock span { color:var(--muted); }
 
-  .board { max-width:1240px; margin:0 auto; padding:120px 32px 96px; }
-  h1 { font-size:clamp(34px,5.4vw,60px); line-height:1.04; letter-spacing:-.03em; font-weight:600; max-width:12em; text-wrap:balance; }
-  .note { display:flex; align-items:center; gap:10px; margin:72px 0 0; font-family:ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
-  .note::after { content:""; flex:1; height:1px; background:var(--line); }
-  .shelf { display:flex; flex-wrap:wrap; align-items:flex-end; gap:28px 56px; margin-top:8px; }
-  .hint { margin-top:72px; text-align:center; font-family:ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+  .board { max-width:1240px; min-height:100vh; min-height:100svh; margin:0 auto; padding:104px 32px 56px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  h1 { font-size:clamp(34px,5.4vw,60px); line-height:1.04; letter-spacing:-.03em; font-weight:600; text-align:center; text-wrap:balance; }
+  .shelf { display:flex; justify-content:center; gap:56px; margin-top:12px; }
+  .hint { margin-top:56px; text-align:center; font-family:ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
 
   @media (max-width:720px) {
     .board { padding:96px 20px 64px; }
-    .note { margin-top:48px; }
-    .shelf { justify-content:center; gap:12px; }
+    .shelf { flex-direction:column; align-items:center; gap:8px; }
     .dock span, .dock i { display:none; }
   }
 
@@ -79,8 +76,7 @@
   .gf-label { position:absolute; z-index:2; display:flex; flex-direction:column; gap:4px; max-width:210px; pointer-events:none; color:var(--gf-ink); }
   .gf-root[data-place="bottom-left"] .gf-label { left:28px; bottom:32px; }
   .gf-root[data-place="top-left"] .gf-label { left:28px; top:34px; }
-  .gf-title { font-size:18px; font-weight:500; line-height:1.15; letter-spacing:-.012em; white-space:nowrap; }
-  .gf-meta { font-family:ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; letter-spacing:.03em; color:var(--gf-ink-soft); white-space:nowrap; }
+  .gf-title { font-size:52px; font-weight:600; line-height:.8; letter-spacing:-.03em; white-space:nowrap; }
 
   .gf-link { position:absolute; inset:0; z-index:11; border-radius:22px; cursor:pointer; }
   .gf-link:focus-visible { outline:3px solid #4c8dff; outline-offset:6px; }
@@ -90,24 +86,6 @@
   .gf-key--dark { color:#fff; background:radial-gradient(120% 90% at 50% 0%,#3a3a3f 0%,#121214 55%,#050506 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -3px 8px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.75), 0 14px 22px -8px rgba(0,0,0,.55), 0 3px 6px -2px rgba(0,0,0,.35); }
   .gf-key svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:transform .45s var(--gf-spring); }
   .gf-root:hover .gf-key svg { transform:translate(2px,-2px); }
-
-  /* nota a mano accanto alla Versione 2 */
-  .pick-wrap { position:relative; flex:none; display:flex; }
-  .scribble { position:absolute; z-index:20; pointer-events:none; display:flex; color:#141416; font-family:"Bradley Hand", "Segoe Print", "Marker Felt", "Comic Sans MS", cursive; font-weight:700; font-size:23px; line-height:1.12; opacity:0; transition:opacity .6s ease 1.5s; }
-  .pick-wrap:has([data-entered]) .scribble { opacity:1; }
-  .scribble svg { flex:none; width:112px; height:66px; overflow:visible; fill:none; stroke:#f7b500; stroke-width:5.5; stroke-linecap:round; stroke-linejoin:round; }
-  .scribble path { stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1) 1.7s; }
-  .scribble path + path { transition-duration:.22s; transition-delay:2.35s; }
-  .scribble path + path + path { transition-delay:2.5s; }
-  .pick-wrap:has([data-entered]) .scribble path { stroke-dashoffset:0; }
-  .scribble span { display:block; transform:rotate(-5deg); white-space:nowrap; }
-  .scribble mark { background:linear-gradient(transparent 58%, #ffd84a 58%, #ffd84a 92%, transparent 92%); color:inherit; padding:0 3px; }
-  .pick-wrap.side .scribble { left:100%; top:42%; margin-left:6px; flex-direction:column; gap:2px; }
-  .pick-wrap.side .scribble span { margin-left:34px; }
-  .shelf:has(.pick-wrap.below) { padding-bottom:78px; }
-  .pick-wrap.below .scribble { top:100%; right:14px; margin-top:6px; align-items:flex-start; gap:4px; }
-  .pick-wrap.below .scribble svg { order:2; width:76px; height:45px; transform:rotate(90deg) translate(6px,-4px); }
-  .pick-wrap.below .scribble span { margin-top:26px; }
 
   /* ingresso */
   .gf-root:not([data-entered]) .gf-back, .gf-root:not([data-entered]) .gf-back-rim { translate:0 22px; opacity:0; }
@@ -120,7 +98,7 @@
   .gf-root[data-entered] .gf-front { transition-delay:0s, .42s, .42s; }
 
   @media (prefers-reduced-motion:reduce) {
-    .gf-root *, .gf-root *::before, .gf-root *::after, .scribble, .scribble path { transition-duration:0s !important; transition-delay:0s !important; animation:none !important; }
+    .gf-root *, .gf-root *::before, .gf-root *::after { transition-duration:0s !important; transition-delay:0s !important; animation:none !important; }
     .gf-tilt { transform:none; }
   }
 </style>
@@ -131,11 +109,10 @@
 <main class="board">
   <h1>Due versioni del sito web.</h1>
 
-  <p class="note">Scegli una versione</p>
   <div class="shelf" id="picks"></div>
 
-  <p class="hint">Passa sopra per sbirciare · Clicca per aprire</p>
-  <noscript><p style="margin-top:24px"><a href="v1/index.html">Versione 1</a> · <a href="v2/index.html">Versione 2</a></p></noscript>
+  <p class="hint">Scegli una versione</p>
+  <noscript><p style="margin-top:24px"><a href="v1/index.html">A</a> · <a href="v2/index.html">B</a></p></noscript>
 </main>
 
 <script>
@@ -237,7 +214,7 @@
   var uid = 0;
 
   function folder(o) {
-    var id = ++uid, density = Math.min(1.5, Math.max(1, window.devicePixelRatio || 1));
+    var id = ++uid, density = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
     var root = el('div', 'gf-root'); root.setAttribute('data-place', o.place || 'bottom-left');
     var stage = el('div', 'gf-stage'), tilt = el('div', 'gf-tilt'); root.appendChild(stage); stage.appendChild(tilt);
     tilt.appendChild(el('div', 'gf-shadow'));
@@ -261,11 +238,11 @@
 
     var front = el('div', 'gf-front'); front.style.clipPath = "path('" + FRONT_PATH + "')";
     front.innerHTML = '<div class="gf-tint"></div><div class="gf-spec"></div><svg class="gf-rim gf-front-rim" viewBox="0 0 340 198" aria-hidden="true"><defs><linearGradient id="gfr' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs><path d="' + FRONT_PATH + '" stroke="url(#gfr' + id + ')"/></svg>';
-    var label = el('div', 'gf-label'), title = el('span', 'gf-title'), meta = el('span', 'gf-meta' + '');
-    title.textContent = o.label; meta.textContent = o.meta; label.appendChild(title); label.appendChild(meta); front.appendChild(label);
+    var label = el('div', 'gf-label'), title = el('span', 'gf-title');
+    title.textContent = o.label; label.appendChild(title); front.appendChild(label);
     tilt.appendChild(front); tilt.appendChild(files);
 
-    var link = el('a', 'gf-link'); link.href = o.href; link.setAttribute('aria-label', 'Apri ' + o.label + ': ' + o.desc); tilt.appendChild(link);
+    var link = el('a', 'gf-link'); link.href = o.href; link.setAttribute('aria-label', 'Apri la versione ' + o.label + ': ' + o.desc); tilt.appendChild(link);
     tilt.appendChild(el('span', 'gf-key gf-key--' + 'dark', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg>'));
 
     root._size = function (width) { var k = width / W; root.style.width = width + 'px'; root.style.height = (H + HEADROOM) * k + 'px'; stage.style.transform = 'translateY(' + HEADROOM * k + 'px) scale(' + k + ')'; };
@@ -281,18 +258,15 @@
   }
 
   var picks = [
-    { label: 'Versione 1', meta: 'Minimale e chiara', desc: 'minimale e chiara, pensata per il telefono', href: 'v1/index.html', art: 'fibre', seed: 3, delay: 0, files: [{ name: 'Fibra nervosa', meta: 'stile', art: 'pale' }, { name: 'Pensata per il telefono', meta: 'home' }] },
-    { label: 'Versione 2', meta: 'Animata, a colori', desc: 'animata, con un cervello 3D, pensata per il computer', href: 'v2/index.html', art: 'scan', seed: 11, delay: 140, files: [{ name: 'Risonanza', meta: 'stile', art: 'grey' }, { name: 'Pensata per il computer', meta: 'home' }] }
+    { label: 'A', desc: 'minimale e chiara, pensata per il telefono', href: 'v1/index.html', art: 'fibre', seed: 3, delay: 0, files: [{ name: 'Fibra nervosa', meta: 'stile', art: 'pale' }, { name: 'Pensata per il telefono', meta: 'home' }] },
+    { label: 'B', desc: 'animata, con un cervello 3D, pensata per il computer', href: 'v2/index.html', art: 'scan', seed: 11, delay: 140, files: [{ name: 'Risonanza', meta: 'stile', art: 'grey' }, { name: 'Pensata per il computer', meta: 'home' }] }
   ];
   var big = picks.map(folder);
-  var wrap = el('div', 'pick-wrap side');
-  var note = el('div', 'scribble', '<svg viewBox="0 0 112 66" aria-hidden="true"><path pathLength="100" d="M107 60C101 34 74 9 42 12C28 13 17 20 9 30"/><path pathLength="100" d="M9 30C10 22 11 15 14 7"/><path pathLength="100" d="M9 30C17 27 24 25 32 25"/></svg><span>con un<br><mark>cervello 3D!</mark></span>');
-  big.forEach(function (f, i) { if (picks[i].label === 'Versione 2') { wrap.appendChild(f); wrap.appendChild(note); document.getElementById('picks').appendChild(wrap); } else document.getElementById('picks').appendChild(f); });
+  big.forEach(function (f) { document.getElementById('picks').appendChild(f); });
+  /* due cartelle grandi affiancate; una sotto l'altra sugli schermi stretti */
   function size() {
-    var room = document.querySelector('.board').clientWidth - (window.innerWidth <= 720 ? 40 : 64);
-    var b = Math.max(240, Math.min(400, room, (room - 56) / 2 > 300 ? (room - 56) / 2 : room));
-    var sb = (room - 56 - 232) / 2, side = sb >= 320; if (side) b = Math.min(400, sb);
-    wrap.className = 'pick-wrap ' + (side ? 'side' : 'below');
+    var narrow = window.innerWidth <= 720, room = document.querySelector('.board').clientWidth - (narrow ? 40 : 64);
+    var b = narrow ? Math.min(400, room) : Math.max(300, Math.min(540, (room - 56) / 2, (window.innerHeight - 330) / (H + HEADROOM) * W));
     big.forEach(function (f) { f._size(Math.floor(b)); });
   }
   size(); window.addEventListener('resize', size);
