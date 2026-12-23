@@ -1,10 +1,302 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maira Gironi</title>
-<meta http-equiv="refresh" content="0; url=v2/index.html">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-10.5%20-22.750%2078%2078%22%3E%3Crect%20x%3D%22-10.5%22%20y%3D%22-22.750%22%20width%3D%2278%22%20height%3D%2278%22%20rx%3D%2217%22%20fill%3D%22%23000%22%2F%3E%3Cpath%20d%3D%22M0%200V20V8.5A7.5%208.5%200%200%201%2015%208.5V20V8.5A7.5%208.5%200%200%201%2030%208.5V20M57%2010A10%2010%200%201%200%2037%2010A10%2010%200%201%200%2057%2010V0V22.500A10%2010%200%200%201%2038.200%2027.200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225.600%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<title>Maira Gironi · Due versioni del sito</title>
+<style>
+  :root { --ink:#141416; --muted:#6e6e73; --line:rgba(0,0,0,.1); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:#fff; }
+  body { font-family:ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:var(--ink); min-height:100vh; -webkit-font-smoothing:antialiased;
+    background:#fff radial-gradient(rgba(20,20,22,.16) 1.1px, transparent 1.4px) 0 0 / 22px 22px; }
+  a { color:inherit; text-decoration:none; }
+
+  /* lavagna */
+  .dock { position:fixed; left:50%; top:16px; transform:translateX(-50%); z-index:50; display:flex; align-items:center; gap:14px; height:44px; padding:0 18px 0 14px; border-radius:14px; white-space:nowrap;
+    background:rgba(255,255,255,.78); -webkit-backdrop-filter:blur(18px) saturate(1.6); backdrop-filter:blur(18px) saturate(1.6); box-shadow:inset 0 1px 0 #fff, 0 0 0 .5px rgba(0,0,0,.14), 0 12px 28px -14px rgba(10,12,20,.3); font-size:13.5px; }
+  .dock img { width:18px; height:18px; display:block; }
+  .dock b { font-weight:600; display:flex; align-items:center; gap:8px; }
+  .dock i { width:1px; height:18px; background:var(--line); }
+  .dock span { color:var(--muted); }
+
+  .board { max-width:1240px; margin:0 auto; padding:120px 32px 96px; }
+  h1 { font-size:clamp(34px,5.4vw,60px); line-height:1.04; letter-spacing:-.03em; font-weight:600; max-width:12em; text-wrap:balance; }
+  .note { display:flex; align-items:center; gap:10px; margin:72px 0 0; font-family:ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .note::after { content:""; flex:1; height:1px; background:var(--line); }
+  .shelf { display:flex; flex-wrap:wrap; align-items:flex-end; gap:28px 56px; margin-top:8px; }
+  .hint { margin-top:72px; text-align:center; font-family:ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+
+  @media (max-width:720px) {
+    .board { padding:96px 20px 64px; }
+    .note { margin-top:48px; }
+    .shelf { justify-content:center; gap:12px; }
+    .dock span, .dock i { display:none; }
+  }
+
+  /* ── cartelle di vetro ── */
+  .gf-root { --gf-px:0; --gf-py:0; --gf-ease:cubic-bezier(.2,.8,.2,1); --gf-spring:cubic-bezier(.34,1.36,.5,1); --gf-hinge:0deg; --gf-lift:42px; --gf-spread:0px; --gf-fan:0deg; --gf-stack:15px; --gf-ink:#141416; --gf-ink-soft:rgba(20,20,22,.55);
+    position:relative; display:inline-block; flex:none; vertical-align:top; -webkit-tap-highlight-color:transparent; isolation:isolate; }
+  .gf-root:hover, .gf-root:focus-within { --gf-hinge:-13deg; --gf-lift:-40px; --gf-spread:12px; --gf-fan:2deg; --gf-stack:12px; }
+  .gf-stage { position:absolute; left:0; top:0; width:340px; height:272px; transform-origin:0 0; }
+  .gf-tilt { position:absolute; inset:0; transform:perspective(1400px) rotateX(calc(var(--gf-py) * -3deg)) rotateY(calc(var(--gf-px) * 4deg)); transition:transform .9s var(--gf-ease); }
+  .gf-shadow { position:absolute; left:18px; right:18px; bottom:-6px; height:60px; border-radius:40px; background:rgba(16,18,24,.3); filter:blur(22px); transform:translateX(calc(var(--gf-px) * -8px)); transition:transform .9s var(--gf-ease), opacity .9s var(--gf-ease); }
+  .gf-back { position:absolute; inset:0; overflow:hidden; background:linear-gradient(180deg,#f3f3f4 0%,#e3e3e6 100%); }
+  .gf-art { position:absolute; left:-12px; top:-12px; max-width:none; transform:translate(calc(var(--gf-px) * -7px), calc(var(--gf-py) * -6px)) scale(1.02); transition:transform 1.1s var(--gf-ease), opacity 1.2s var(--gf-ease), filter 1.2s var(--gf-ease); }
+  canvas.gf-art { opacity:0; filter:blur(14px) saturate(.6); }
+  canvas.gf-art[data-ready] { opacity:1; filter:none; }
+  .gf-back-sheen { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 22%), radial-gradient(120% 80% at 80% 0%,rgba(255,255,255,.16),rgba(255,255,255,0) 60%); }
+  .gf-rim { position:absolute; left:0; top:0; max-width:none; overflow:visible; pointer-events:none; fill:none; }
+  .gf-back-rim { width:340px; height:272px; }
+  .gf-back-rim path { stroke:rgba(255,255,255,.45); stroke-width:1; }
+
+  .gf-files { position:absolute; inset:0; z-index:5; pointer-events:none; clip-path:inset(-400px -400px 10px -400px); }
+  .gf-sheet { position:absolute; left:34px; top:96px; width:272px; height:184px; border-radius:16px; overflow:hidden; background:linear-gradient(180deg,#fff 0%,#f2f2f0 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 .5px rgba(0,0,0,.1), 0 10px 26px -8px rgba(10,12,20,.28); transform-origin:50% 100%;
+    transform:translate(calc(var(--gf-jx) + var(--gf-slot) * var(--gf-spread)), calc(var(--gf-lift) + var(--gf-depth) * var(--gf-stack) * -1)) rotate(calc(var(--gf-jr) + var(--gf-slot) * var(--gf-fan)));
+    transition:transform .75s var(--gf-spring) calc(var(--gf-depth) * 40ms), translate .9s var(--gf-ease), opacity .9s var(--gf-ease); }
+  .gf-sheet--art { background:#1a1a1d; }
+  .gf-sheet-art { position:absolute; left:0; top:0; width:272px; height:184px; max-width:none; transition:opacity .9s var(--gf-ease), filter .9s var(--gf-ease); }
+  canvas.gf-sheet-art { opacity:0; filter:blur(10px); }
+  canvas.gf-sheet-art[data-ready] { opacity:1; filter:none; }
+  .gf-sheet--art::after { content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 34%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.2); }
+  .gf-sheet-head { position:absolute; left:14px; right:14px; top:11px; z-index:1; display:flex; align-items:baseline; justify-content:space-between; gap:10px; white-space:nowrap; }
+  .gf-sheet-name { overflow:hidden; text-overflow:ellipsis; font-size:12.5px; font-weight:560; letter-spacing:-.005em; color:#18181b; }
+  .gf-sheet-meta { flex:none; font-family:ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size:10px; letter-spacing:.02em; color:rgba(24,24,27,.5); }
+  .gf-sheet--art .gf-sheet-name { color:#fafafa; }
+  .gf-sheet--art .gf-sheet-meta { color:rgba(250,250,250,.66); }
+  .gf-lines { position:absolute; left:14px; right:14px; top:40px; display:flex; flex-direction:column; gap:9px; }
+  .gf-lines i { display:block; height:5px; border-radius:3px; background:rgba(24,24,27,.08); }
+  .gf-lines i:first-child { height:9px; margin-bottom:4px; background:rgba(24,24,27,.14); }
+
+  .gf-front { position:absolute; left:0; top:74px; width:340px; height:198px; z-index:10; -webkit-backdrop-filter:blur(22px) saturate(1.5); backdrop-filter:blur(22px) saturate(1.5); transform-origin:50% 100%; transform:perspective(760px) rotateX(var(--gf-hinge)); transition:transform .8s var(--gf-spring), translate 1s var(--gf-ease), opacity 1s var(--gf-ease); }
+  .gf-tint { position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.5) 42%,rgba(252,252,252,.93) 100%); }
+  .gf-spec { position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light; opacity:.9; background:radial-gradient(260px 200px at calc(50% + var(--gf-px) * 46%) calc(30% + var(--gf-py) * 40%),rgba(255,255,255,.5),rgba(255,255,255,0) 70%); }
+  .gf-front-rim { width:340px; height:198px; }
+  .gf-front-rim path { stroke-width:2.4; }
+  .gf-label { position:absolute; z-index:2; display:flex; flex-direction:column; gap:4px; max-width:210px; pointer-events:none; color:var(--gf-ink); }
+  .gf-root[data-place="bottom-left"] .gf-label { left:28px; bottom:32px; }
+  .gf-root[data-place="top-left"] .gf-label { left:28px; top:34px; }
+  .gf-title { font-size:18px; font-weight:500; line-height:1.15; letter-spacing:-.012em; white-space:nowrap; }
+  .gf-meta { font-family:ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; letter-spacing:.03em; color:var(--gf-ink-soft); white-space:nowrap; }
+
+  .gf-link { position:absolute; inset:0; z-index:11; border-radius:22px; cursor:pointer; }
+  .gf-link:focus-visible { outline:3px solid #4c8dff; outline-offset:6px; }
+  .gf-key { position:absolute; right:22px; bottom:22px; z-index:12; width:58px; height:58px; border-radius:18px; display:grid; place-items:center; pointer-events:none; transition:transform .35s var(--gf-spring), opacity .6s var(--gf-ease) .7s, scale .7s var(--gf-spring) .7s; }
+  .gf-root:hover .gf-key { transform:translateY(-2px); }
+  .gf-root:active .gf-key { transform:scale(.93); transition-duration:.12s; }
+  .gf-key--dark { color:#fff; background:radial-gradient(120% 90% at 50% 0%,#3a3a3f 0%,#121214 55%,#050506 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -3px 8px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.75), 0 14px 22px -8px rgba(0,0,0,.55), 0 3px 6px -2px rgba(0,0,0,.35); }
+  .gf-key svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:transform .45s var(--gf-spring); }
+  .gf-root:hover .gf-key svg { transform:translate(2px,-2px); }
+
+  /* nota a mano accanto alla Versione 2 */
+  .pick-wrap { position:relative; flex:none; display:flex; }
+  .scribble { position:absolute; z-index:20; pointer-events:none; display:flex; color:#141416; font-family:"Bradley Hand", "Segoe Print", "Marker Felt", "Comic Sans MS", cursive; font-weight:700; font-size:23px; line-height:1.12; opacity:0; transition:opacity .6s ease 1.5s; }
+  .pick-wrap:has([data-entered]) .scribble { opacity:1; }
+  .scribble svg { flex:none; width:112px; height:66px; overflow:visible; fill:none; stroke:#f7b500; stroke-width:5.5; stroke-linecap:round; stroke-linejoin:round; }
+  .scribble path { stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1) 1.7s; }
+  .scribble path + path { transition-duration:.22s; transition-delay:2.35s; }
+  .scribble path + path + path { transition-delay:2.5s; }
+  .pick-wrap:has([data-entered]) .scribble path { stroke-dashoffset:0; }
+  .scribble span { display:block; transform:rotate(-5deg); white-space:nowrap; }
+  .scribble mark { background:linear-gradient(transparent 58%, #ffd84a 58%, #ffd84a 92%, transparent 92%); color:inherit; padding:0 3px; }
+  .pick-wrap.side .scribble { left:100%; top:42%; margin-left:6px; flex-direction:column; gap:2px; }
+  .pick-wrap.side .scribble span { margin-left:34px; }
+  .shelf:has(.pick-wrap.below) { padding-bottom:78px; }
+  .pick-wrap.below .scribble { top:100%; right:14px; margin-top:6px; align-items:flex-start; gap:4px; }
+  .pick-wrap.below .scribble svg { order:2; width:76px; height:45px; transform:rotate(90deg) translate(6px,-4px); }
+  .pick-wrap.below .scribble span { margin-top:26px; }
+
+  /* ingresso */
+  .gf-root:not([data-entered]) .gf-back, .gf-root:not([data-entered]) .gf-back-rim { translate:0 22px; opacity:0; }
+  .gf-root:not([data-entered]) .gf-sheet { translate:0 -120px; opacity:0; }
+  .gf-root:not([data-entered]) .gf-front { translate:0 46px; opacity:0; }
+  .gf-root:not([data-entered]) .gf-key { opacity:0; scale:.6; }
+  .gf-root:not([data-entered]) .gf-shadow { opacity:0; }
+  .gf-back, .gf-back-rim { transition:translate 1s var(--gf-ease), opacity .9s var(--gf-ease); }
+  .gf-root[data-entered] .gf-sheet { transition-delay:calc(var(--gf-depth) * 40ms), calc(.18s + var(--gf-depth) * 90ms), calc(.18s + var(--gf-depth) * 90ms); }
+  .gf-root[data-entered] .gf-front { transition-delay:0s, .42s, .42s; }
+
+  @media (prefers-reduced-motion:reduce) {
+    .gf-root *, .gf-root *::before, .gf-root *::after, .scribble, .scribble path { transition-duration:0s !important; transition-delay:0s !important; animation:none !important; }
+    .gf-tilt { transform:none; }
+  }
+</style>
 </head>
-<body><a href="v2/index.html">Maira Gironi</a></body>
+<body>
+<div class="dock"><b><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-10.5%20-22.750%2078%2078%22%3E%3Crect%20x%3D%22-10.5%22%20y%3D%22-22.750%22%20width%3D%2278%22%20height%3D%2278%22%20rx%3D%2217%22%20fill%3D%22%23000%22%2F%3E%3Cpath%20d%3D%22M0%200V20V8.5A7.5%208.5%200%200%201%2015%208.5V20V8.5A7.5%208.5%200%200%201%2030%208.5V20M57%2010A10%2010%200%201%200%2037%2010A10%2010%200%201%200%2057%2010V0V22.500A10%2010%200%200%201%2038.200%2027.200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225.600%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="">Maira Gironi</b><i></i><span>Sito personale</span></div>
+
+<main class="board">
+  <h1>Due versioni del sito web.</h1>
+
+  <p class="note">Scegli una versione</p>
+  <div class="shelf" id="picks"></div>
+
+  <p class="hint">Passa sopra per sbirciare · Clicca per aprire</p>
+  <noscript><p style="margin-top:24px"><a href="v1/index.html">Versione 1</a> · <a href="v2/index.html">Versione 2</a></p></noscript>
+</main>
+
+<script>
+/* Cartelle di vetro: porting in JavaScript puro del componente "Glass Folder Cards". */
+(function () {
+  var ART = {
+    scan: { style: 'marble', colors: ['#05060f', '#0d2a9c', '#1f6fe0', '#0b3d12', '#2f9e1c', '#d8761a', '#c4121f'], scale: .75, warp: 3.4, angle: .6, gloss: .3, veins: .4 },
+    grey: { style: 'marble', colors: ['#060607', '#1d1d20', '#4b4b50', '#8a8a90', '#c9c9ce', '#f2f2f4'], scale: .75, warp: 3.4, angle: .6, gloss: .3, veins: .4 },
+    fibre: { style: 'streak', colors: ['#ffffff', '#dfe6fb', '#8fb0f0', '#0b5bd3', '#c9c0ea', '#5b3aa6', '#eef1fb'], scale: .7, warp: 1.4, angle: -.5, gloss: .2, veins: 0 },
+    pale: { style: 'streak', colors: ['#f7f8fd', '#d5ddf6', '#a9b9ea', '#e8e4f6', '#c3b9e6', '#ffffff'], scale: .7, warp: 1.6, angle: .35, gloss: .25, veins: 0 }
+  };
+  function hexToRgb(hex) { var h = hex.trim().replace(/^#/, ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; var n = /^[0-9a-f]{6}$/i.test(h) ? parseInt(h, 16) : 0x808080; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6d2b79f5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function hashString(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
+  function makeFbm(seed) {
+    var r = rng(seed), perm = new Uint8Array(512), grad = new Float32Array(512), p = [], i;
+    for (i = 0; i < 256; i++) p.push(i);
+    for (i = 255; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = p[i]; p[i] = p[j]; p[j] = t; }
+    for (i = 0; i < 512; i++) perm[i] = p[i & 255];
+    for (i = 0; i < 256; i++) { var a = r() * Math.PI * 2; grad[i * 2] = Math.cos(a); grad[i * 2 + 1] = Math.sin(a); }
+    function noise(x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, X = xi & 255, Y = yi & 255;
+      var h00 = perm[X + perm[Y]] * 2, h10 = perm[X + 1 + perm[Y]] * 2, h01 = perm[X + perm[Y + 1]] * 2, h11 = perm[X + 1 + perm[Y + 1]] * 2;
+      var d00 = grad[h00] * xf + grad[h00 + 1] * yf, d10 = grad[h10] * (xf - 1) + grad[h10 + 1] * yf, d01 = grad[h01] * xf + grad[h01 + 1] * (yf - 1), d11 = grad[h11] * (xf - 1) + grad[h11 + 1] * (yf - 1);
+      var u = xf * xf * xf * (xf * (xf * 6 - 15) + 10), v = yf * yf * yf * (yf * (yf * 6 - 15) + 10);
+      return d00 + u * (d10 - d00) + v * (d01 - d00 + u * (d11 - d01 - d10 + d00));
+    }
+    return function (x, y, octaves) { var sum = 0, amp = .5; for (var i = 0; i < octaves; i++) { sum += amp * noise(x, y); var nx = 1.6 * x + 1.2 * y + 7.1; y = -1.2 * x + 1.6 * y + 3.3; x = nx; amp *= .5; } return sum; };
+  }
+  function createArtJob(width, height, recipe, seed) {
+    var w = Math.max(1, Math.round(width)), h = Math.max(1, Math.round(height));
+    var stops = recipe.colors.map(function (c, i) { return { t: i / (recipe.colors.length - 1), c: hexToRgb(c) }; });
+    var scale = recipe.scale, warp = recipe.warp, gloss = recipe.gloss, veins = recipe.veins, streak = recipe.style === 'streak';
+    var fbm = makeFbm(seed * 977 + 13), r = rng(seed + 1), ox = r() * 50, oy = r() * 50, angle = recipe.angle + (r() - .5) * .5, ca = Math.cos(angle), sa = Math.sin(angle), m = Math.min(w, h);
+    var gw = Math.ceil(w / 2) + 3, gh = Math.ceil(h / 2) + 3, G = new Float32Array(gw * gh), GQ = new Float32Array(gw * gh), F = new Float32Array(w * h), Q = new Float32Array(w * h), pixels = new Uint8ClampedArray(w * h * 4), row = 0;
+    function field(gy) {
+      for (var gx = 0; gx < gw; gx++) {
+        var u = ((gx - 1) * 2 - w / 2) / m, v = ((gy - 1) * 2 - h / 2) / m, px = (u * ca - v * sa) * scale, py = (u * sa + v * ca) * scale;
+        if (streak) { px *= .14; py *= 2.2; }
+        px += ox; py += oy;
+        var qx = fbm(px, py, 3), qy = fbm(px + 5.2, py + 1.3, 3), rx = fbm(px + warp * qx + 1.7, py + warp * qy + 9.2, 3), ry = fbm(px + warp * qx + 8.3, py + warp * qy + 2.8, 3);
+        G[gy * gw + gx] = fbm(px + warp * rx, py + warp * ry, 4); GQ[gy * gw + gx] = Math.sqrt(qx * qx + qy * qy);
+      }
+    }
+    function cr(a, b, c, d) { return (-a + 9 * b + 9 * c - d) / 16; }
+    function upsample() {
+      var T = new Float32Array(w * gh), x, y, c;
+      for (var gy = 0; gy < gh; gy++) { var rr = gy * gw; for (x = 0; x < w; x++) { c = (x >> 1) + 1; T[gy * w + x] = x & 1 ? cr(G[rr + c - 1], G[rr + c], G[rr + c + 1], G[rr + c + 2]) : G[rr + c]; } }
+      for (y = 0; y < h; y++) {
+        c = (y >> 1) + 1;
+        for (x = 0; x < w; x++) {
+          F[y * w + x] = y & 1 ? cr(T[(c - 1) * w + x], T[c * w + x], T[(c + 1) * w + x], T[(c + 2) * w + x]) : T[c * w + x];
+          var gx = (x >> 1) + 1, q0 = GQ[c * gw + gx], qx = x & 1 ? (q0 + GQ[c * gw + gx + 1]) / 2 : q0;
+          var q1 = y & 1 ? (x & 1 ? (GQ[(c + 1) * gw + gx] + GQ[(c + 1) * gw + gx + 1]) / 2 : GQ[(c + 1) * gw + gx]) : qx;
+          Q[y * w + x] = (qx + q1) / 2;
+        }
+      }
+    }
+    function colorize() {
+      var sample = [], stride = Math.max(1, Math.floor(F.length / 4096)), i;
+      for (i = 0; i < F.length; i += stride) sample.push(F[i]);
+      sample.sort(function (a, b) { return a - b; });
+      var lo = sample[Math.floor(sample.length * .02)], hi = sample[Math.floor(sample.length * .98)], k = 1 / (hi - lo || 1), lx = -.55, ly = -.65, lz = .52, slope = k * m * .012;
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+        i = y * w + x; var t = (F[i] - lo) * k; t = t < 0 ? 0 : t > 1 ? 1 : t;
+        var j = 1; while (j < stops.length - 1 && stops[j].t < t) j++;
+        var a = stops[j - 1], b = stops[j], f = (t - a.t) / (b.t - a.t || 1); f = f < 0 ? 0 : f > 1 ? 1 : f; f = f * f * (3 - 2 * f);
+        var gx = (F[x < w - 1 ? i + 1 : i] - F[x > 0 ? i - 1 : i]) * slope, gy = (F[y < h - 1 ? i + w : i] - F[y > 0 ? i - w : i]) * slope;
+        var nd = (-gx * lx - gy * ly + lz) / Math.sqrt(gx * gx + gy * gy + 1), spec = Math.pow(nd > 0 ? nd : 0, 24) * gloss * 255;
+        var silk = 1 + .035 * Math.sin(t * 150 + Q[i] * 24), vein = veins * Math.max(0, 1 - Math.abs(Q[i] - .42) * 14) * .6, lit = (.82 + .28 * nd) * silk * (1 - vein);
+        pixels[i * 4] = (a.c[0] + (b.c[0] - a.c[0]) * f) * lit + spec; pixels[i * 4 + 1] = (a.c[1] + (b.c[1] - a.c[1]) * f) * lit + spec; pixels[i * 4 + 2] = (a.c[2] + (b.c[2] - a.c[2]) * f) * lit + spec; pixels[i * 4 + 3] = 255;
+      }
+    }
+    return { width: w, height: h, pixels: pixels, step: function (rows) { if (row >= gh) return true; var end = Math.min(gh, row + Math.max(1, rows)); while (row < end) field(row++); if (row < gh) return false; upsample(); colorize(); return true; } };
+  }
+
+  /* un solo pittore condiviso: pochi millisecondi a fotogramma, così la pagina non scatta */
+  var queue = [], pumping = false;
+  function pump() {
+    if (pumping) return; pumping = true;
+    (function tick() {
+      var until = performance.now() + 7;
+      while (queue.length && performance.now() < until) { var head = queue[0]; if (head.job.step(4)) { queue.shift(); head.done(head.job); } }
+      if (queue.length) requestAnimationFrame(tick); else pumping = false;
+    })();
+  }
+  function artCanvas(cls, art, seed, w, h, density, priority) {
+    var c = document.createElement('canvas'); c.className = cls; c.setAttribute('aria-hidden', 'true'); c.style.width = w + 'px'; c.style.height = h + 'px';
+    var job = createArtJob(w * density, h * density, ART[art], seed), at = queue.length;
+    while (at > 1 && queue[at - 1].priority > priority) at--;
+    queue.splice(at, 0, { job: job, priority: priority, done: function (j) { c.width = j.width; c.height = j.height; c.getContext('2d').putImageData(new ImageData(j.pixels, j.width, j.height), 0, 0); c.setAttribute('data-ready', ''); } });
+    pump(); return c;
+  }
+
+  var W = 340, H = 272, HEADROOM = 54, FRONT_H = 198;
+  var BACK_PATH = 'M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z';
+  var FRONT_PATH = 'M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z';
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  var uid = 0;
+
+  function folder(o) {
+    var id = ++uid, density = Math.min(1.5, Math.max(1, window.devicePixelRatio || 1));
+    var root = el('div', 'gf-root'); root.setAttribute('data-place', o.place || 'bottom-left');
+    var stage = el('div', 'gf-stage'), tilt = el('div', 'gf-tilt'); root.appendChild(stage); stage.appendChild(tilt);
+    tilt.appendChild(el('div', 'gf-shadow'));
+    var back = el('div', 'gf-back'); back.style.clipPath = "path('" + BACK_PATH + "')";
+    if (o.art) back.appendChild(artCanvas('gf-art', o.art, o.seed || 3, W + 24, H + 24, density, 0));
+    back.appendChild(el('div', 'gf-back-sheen')); tilt.appendChild(back);
+    tilt.appendChild(el('div', '', '<svg class="gf-rim gf-back-rim" viewBox="0 0 340 272" aria-hidden="true"><path d="' + BACK_PATH + '"/></svg>').firstChild);
+
+    var files = el('div', 'gf-files'); files.setAttribute('aria-hidden', 'true');
+    o.files.forEach(function (f, v) {
+      var jit = rng(hashString(f.name) + v), s = el('div', 'gf-sheet' + (f.art ? ' gf-sheet--art' : ''));
+      s.style.setProperty('--gf-slot', o.files.length <= 1 ? 0 : (v / (o.files.length - 1)) * 2 - 1);
+      s.style.setProperty('--gf-depth', o.files.length - 1 - v);
+      s.style.setProperty('--gf-jx', ((jit() - .5) * 10).toFixed(2) + 'px'); s.style.setProperty('--gf-jr', ((jit() - .5) * 3.2).toFixed(2) + 'deg'); s.style.zIndex = v + 1;
+      if (f.art) s.appendChild(artCanvas('gf-sheet-art', f.art, hashString(f.name) % 997, 272, 184, Math.min(density, 1.25), 1));
+      else s.appendChild(el('span', 'gf-lines', '<i style="width:86%"></i><i style="width:92%"></i><i style="width:64%"></i><i style="width:88%"></i><i style="width:42%"></i>'));
+      var head = el('span', 'gf-sheet-head'), nm = el('span', 'gf-sheet-name'); nm.textContent = f.name; head.appendChild(nm);
+      if (f.meta) { var mt = el('span', 'gf-sheet-meta'); mt.textContent = f.meta; head.appendChild(mt); }
+      s.appendChild(head); files.appendChild(s);
+    });
+
+    var front = el('div', 'gf-front'); front.style.clipPath = "path('" + FRONT_PATH + "')";
+    front.innerHTML = '<div class="gf-tint"></div><div class="gf-spec"></div><svg class="gf-rim gf-front-rim" viewBox="0 0 340 198" aria-hidden="true"><defs><linearGradient id="gfr' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient></defs><path d="' + FRONT_PATH + '" stroke="url(#gfr' + id + ')"/></svg>';
+    var label = el('div', 'gf-label'), title = el('span', 'gf-title'), meta = el('span', 'gf-meta' + '');
+    title.textContent = o.label; meta.textContent = o.meta; label.appendChild(title); label.appendChild(meta); front.appendChild(label);
+    tilt.appendChild(front); tilt.appendChild(files);
+
+    var link = el('a', 'gf-link'); link.href = o.href; link.setAttribute('aria-label', 'Apri ' + o.label + ': ' + o.desc); tilt.appendChild(link);
+    tilt.appendChild(el('span', 'gf-key gf-key--' + 'dark', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg>'));
+
+    root._size = function (width) { var k = width / W; root.style.width = width + 'px'; root.style.height = (H + HEADROOM) * k + 'px'; stage.style.transform = 'translateY(' + HEADROOM * k + 'px) scale(' + k + ')'; };
+    /* luce e parallasse seguono il puntatore */
+    var raf = 0, px = 0, py = 0;
+    function write() { raf = 0; root.style.setProperty('--gf-px', px.toFixed(3)); root.style.setProperty('--gf-py', py.toFixed(3)); }
+    root.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; var r = root.getBoundingClientRect(); px = ((e.clientX - r.left) / r.width) * 2 - 1; py = ((e.clientY - r.top) / r.height) * 2 - 1; if (!raf) raf = requestAnimationFrame(write); });
+    root.addEventListener('pointerleave', function () { px = py = 0; if (!raf) raf = requestAnimationFrame(write); });
+    /* ingresso: la cartella si compone la prima volta che entra nello schermo */
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (en) { if (!en.some(function (x) { return x.isIntersecting; })) return; io.disconnect(); setTimeout(function () { root.setAttribute('data-entered', ''); }, o.delay || 0); }, { threshold: .2 }); io.observe(root); }
+    else root.setAttribute('data-entered', '');
+    return root;
+  }
+
+  var picks = [
+    { label: 'Versione 1', meta: 'Minimale e chiara', desc: 'minimale e chiara, pensata per il telefono', href: 'v1/index.html', art: 'fibre', seed: 3, delay: 0, files: [{ name: 'Fibra nervosa', meta: 'stile', art: 'pale' }, { name: 'Pensata per il telefono', meta: 'home' }] },
+    { label: 'Versione 2', meta: 'Animata, a colori', desc: 'animata, con un cervello 3D, pensata per il computer', href: 'v2/index.html', art: 'scan', seed: 11, delay: 140, files: [{ name: 'Risonanza', meta: 'stile', art: 'grey' }, { name: 'Pensata per il computer', meta: 'home' }] }
+  ];
+  var big = picks.map(folder);
+  var wrap = el('div', 'pick-wrap side');
+  var note = el('div', 'scribble', '<svg viewBox="0 0 112 66" aria-hidden="true"><path pathLength="100" d="M107 60C101 34 74 9 42 12C28 13 17 20 9 30"/><path pathLength="100" d="M9 30C10 22 11 15 14 7"/><path pathLength="100" d="M9 30C17 27 24 25 32 25"/></svg><span>con un<br><mark>cervello 3D!</mark></span>');
+  big.forEach(function (f, i) { if (picks[i].label === 'Versione 2') { wrap.appendChild(f); wrap.appendChild(note); document.getElementById('picks').appendChild(wrap); } else document.getElementById('picks').appendChild(f); });
+  function size() {
+    var room = document.querySelector('.board').clientWidth - (window.innerWidth <= 720 ? 40 : 64);
+    var b = Math.max(240, Math.min(400, room, (room - 56) / 2 > 300 ? (room - 56) / 2 : room));
+    var sb = (room - 56 - 232) / 2, side = sb >= 320; if (side) b = Math.min(400, sb);
+    wrap.className = 'pick-wrap ' + (side ? 'side' : 'below');
+    big.forEach(function (f) { f._size(Math.floor(b)); });
+  }
+  size(); window.addEventListener('resize', size);
+})();
+</script>
+</body>
 </html>
