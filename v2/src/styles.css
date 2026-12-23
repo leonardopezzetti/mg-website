@@ -1,0 +1,253 @@
+@import "tailwindcss" source("./");
+@source not "./scan/*.json";
+
+/* wide: room for name and brain side by side. tall: phones, and tablets held upright */
+@custom-variant wide {
+  @media (width >= 48rem) and (aspect-ratio >= 9/10) {
+    @slot;
+  }
+}
+@custom-variant tall {
+  @media (width < 48rem), (aspect-ratio < 9/10) {
+    @slot;
+  }
+}
+/* phones on their side, very small windows */
+@custom-variant short {
+  @media (height < 37rem) {
+    @slot;
+  }
+}
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-ink: #0c0f14;
+  --color-panel: #eff3f9;
+  --color-soft: #aab1c0;
+  --color-slate: #4a5261;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+}
+
+@layer base {
+  :root {
+    --m: clamp(1.375rem, 4vw, 5rem);
+    --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  /* Apple devices already carry SF Pro, everyone else gets Inter */
+  .apple {
+    --font-sans: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+  html {
+    background: #000;
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    color: #fff;
+    background: #000;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: #185fdc;
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  section:focus {
+    outline: none;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .m {
+    padding-inline: var(--m);
+  }
+
+  .t-name {
+    font-weight: 400;
+    white-space: nowrap;
+    /* one line, edge to edge */
+    font-size: calc((100vw - 2 * var(--m)) * var(--name-fit, 0.2155));
+    line-height: 0.8;
+    letter-spacing: -0.045em;
+    margin-left: -0.065em;
+  }
+  @media (width < 48rem) {
+    .t-name {
+      font-size: calc((100vw - 2 * var(--m)) * var(--name-fit, 0.42));
+      line-height: 0.88;
+    }
+  }
+  .t-title {
+    font-weight: 400;
+    font-size: clamp(2.625rem, 6.2vw, 7rem);
+    line-height: 0.99;
+    letter-spacing: -0.038em;
+    text-wrap: balance;
+  }
+  .t-lead {
+    font-weight: 400;
+    font-size: clamp(1.375rem, 1.95vw, 2.125rem);
+    line-height: 1.26;
+    letter-spacing: -0.016em;
+    text-wrap: pretty;
+  }
+  .t-body {
+    font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+    line-height: 1.5;
+    letter-spacing: -0.006em;
+    text-wrap: pretty;
+  }
+  .t-meta {
+    font-size: 1rem;
+    line-height: 1.45;
+    letter-spacing: -0.004em;
+  }
+
+  /* The colour scale of the scan, used only as feedback */
+  .underline-scale {
+    background: var(--scala-viva) left calc(100% - 0.02em) / 0 2px no-repeat;
+    padding-bottom: 0.14em;
+    transition: background-size 0.55s var(--out);
+  }
+  a:focus-visible .underline-scale,
+  button:focus-visible .underline-scale,
+  .underline-scale:focus-visible {
+    background-size: 100% 2px;
+  }
+  @media (hover: hover) {
+    a:hover .underline-scale,
+    button:hover .underline-scale,
+    .underline-scale:hover {
+      background-size: 100% 2px;
+    }
+  }
+
+  .pill {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #0c0f14;
+    background: #fff;
+    transition: color 0.3s, background-color 0.3s, scale 0.2s;
+  }
+  .pill:active {
+    scale: 0.97;
+  }
+  /* on hover the whole scale runs through the button once */
+  .pill::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 -130%;
+    width: 130%;
+    background: var(--scala-viva);
+    -webkit-mask: linear-gradient(90deg, transparent, #000 30% 70%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 30% 70%, transparent);
+    translate: 0 0;
+  }
+  @media (hover: hover) {
+    .pill:hover::before {
+      translate: 178% 0;
+      transition: translate 0.95s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+  .on-panel .pill {
+    color: #fff;
+    background: #0c0f14;
+  }
+
+  .scan-line {
+    position: absolute;
+    left: -0.4em;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #dfe9ff, rgb(223 233 255 / 0.5) 60%, transparent);
+    box-shadow: 0 0 18px 2px rgb(140 180 255 / 0.55);
+    pointer-events: none;
+  }
+  .on-panel .scan-line {
+    background: linear-gradient(90deg, #0c0f14, rgb(12 15 20 / 0.4) 60%, transparent);
+    box-shadow: none;
+  }
+
+  .film-live {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* signal scale, draggable */
+  .scale {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 2.75rem;
+    margin: 0;
+    background: transparent;
+    cursor: ew-resize;
+  }
+  .scale::-webkit-slider-runnable-track {
+    height: 0.875rem;
+    border-radius: 0.4375rem;
+    background: var(--scala);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22);
+  }
+  .scale::-moz-range-track {
+    height: 0.875rem;
+    border-radius: 0.4375rem;
+    background: var(--scala);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22);
+  }
+  .scale::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 0.375rem;
+    height: 2.125rem;
+    margin-top: -0.625rem;
+    border-radius: 0.1875rem;
+    background: #fff;
+    box-shadow: 0 0 0 3px #000;
+    transition: height 0.25s var(--out), margin 0.25s var(--out);
+  }
+  .scale::-moz-range-thumb {
+    width: 0.375rem;
+    height: 2.125rem;
+    border: 0;
+    border-radius: 0.1875rem;
+    background: #fff;
+    box-shadow: 0 0 0 3px #000;
+  }
+  .scale:focus-visible {
+    outline-offset: 0;
+    border-radius: 0.5rem;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

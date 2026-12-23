@@ -1,0 +1,500 @@
+{
+  "contatti": {
+    "prenota": "https://webappgsd.grupposandonato.it?doctorIds=4548",
+    "email": "Gironi.Maira@hsronline.it",
+    "telefono": "",
+    "linkedin": "https://www.linkedin.com/in/maira-gironi-gironi-414ab8105/",
+    "schedaOspedale": "https://www.hsr.it/dottori/maira-gironi",
+    "foto": ""
+  },
+  "datiProfessionali": {
+    "ordine": "",
+    "partitaIva": "",
+    "comunicazioneOrdine": ""
+  },
+  "it": {
+    "titoloPagina": "Maira Gironi, neurologa a Milano",
+    "descrizione": "Neurologa al Centro Sclerosi Multipla dell’Ospedale San Raffaele di Milano. Ricerca, convegni, pubblicazioni e contatti.",
+    "menu": {
+      "profilo": "Profilo",
+      "lettura": "Lettura",
+      "progetti": "Progetti",
+      "ricerca": "Ricerca",
+      "contatti": "Contatti"
+    },
+    "hero": {
+      "ruolo": "Neurologa in ambulatorio.\nRicercatrice in laboratorio.",
+      "prenota": "Prenota una visita",
+      "progetti": "Vedi i progetti"
+    },
+    "profilo": {
+      "titolo": "Dal laboratorio al paziente.",
+      "apertura": "Sono specialista in sclerosi multipla al centro dedicato dell’Ospedale San Raffaele di Milano, dove studio come evolve la malattia e come si cura.",
+      "testo": "Mi occupo di ricerca traslazionale e clinica e seguo trial clinici e preclinici. Sono neurologa clinica al CAM SYNLAB di Monza e direttore sanitario del Polidiagnostico SYNLAB di Milano.",
+      "percorso": "Percorso",
+      "tappe": [
+        {
+          "anno": "1994",
+          "voci": [
+            {
+              "titolo": "Laurea in medicina e chirurgia, con lode",
+              "dove": "Università degli Studi di Milano",
+              "inCorso": false
+            },
+            {
+              "titolo": "Medico al CAM",
+              "dove": "Monza",
+              "inCorso": true
+            }
+          ]
+        },
+        {
+          "anno": "1998",
+          "voci": [
+            {
+              "titolo": "Specializzazione in neurologia",
+              "dove": "Università degli Studi di Milano",
+              "inCorso": false
+            },
+            {
+              "titolo": "Neurologa, unità di neuroimmunologia",
+              "dove": "Ospedale San Raffaele, Milano",
+              "inCorso": true
+            }
+          ]
+        },
+        {
+          "anno": "2003",
+          "voci": [
+            {
+              "titolo": "PhD in neurobiologia sperimentale",
+              "dove": "Università La Sapienza, Roma",
+              "inCorso": false
+            }
+          ]
+        },
+        {
+          "anno": "2021",
+          "voci": [
+            {
+              "titolo": "Direttore sanitario",
+              "dove": "Polidiagnostico SYNLAB, Milano",
+              "inCorso": true
+            }
+          ]
+        }
+      ],
+      "inCorso": "tuttora"
+    },
+    "lettura": {
+      "titolo": "Una sezione del cervello, tre letture.",
+      "modi": [
+        {
+          "nome": "Risonanza",
+          "testo": "In grigio, ogni punto è l’intensità del segnale."
+        },
+        {
+          "nome": "Contorni",
+          "testo": "I contorni uniscono i punti con la stessa intensità, come le curve di livello su una mappa."
+        },
+        {
+          "nome": "Falso colore",
+          "testo": "Il falso colore dà una tinta a ogni fascia di intensità. Così l’occhio separa ciò che in grigio si confonde."
+        }
+      ],
+      "scala": "Scala del segnale",
+      "debole": "Segnale debole",
+      "forte": "Segnale intenso",
+      "gruppo": "Tipo di lettura"
+    },
+    "progetti": {
+      "titolo": "Convegni per i curiosi.",
+      "apertura": "Neuroscienziati, filosofi, storici dell’arte e fisici allo stesso tavolo.",
+      "chiudi": "Chiudi",
+      "precedente": "Progetti precedenti",
+      "successivo": "Progetti successivi",
+      "quando": "Quando",
+      "dove": "Dove",
+      "formato": "Formato",
+      "ruolo": "Ruolo",
+      "intervento": "Intervento"
+    },
+    "ricerca": {
+      "titolo": "Tra cervello e sistema immunitario.",
+      "apertura": "Una selezione delle pubblicazioni, dalla più recente.",
+      "primaAutrice": "Prima autrice",
+      "altre": "Mostra le altre",
+      "meno": "Mostra meno",
+      "elenco": "Elenco completo sul sito del San Raffaele"
+    },
+    "contattiSezione": {
+      "titolo": "Per una visita, una ricerca o un convegno.",
+      "prenota": "Prenota",
+      "prenotaEsteso": "Prenota una visita al San Raffaele",
+      "email": "Email",
+      "telefono": "Chiama",
+      "linkedin": "LinkedIn",
+      "salva": "Salva",
+      "mappa": "Apri in Mappe",
+      "sedi": [
+        {
+          "nome": "Ospedale San Raffaele",
+          "ruolo": "Centro Sclerosi Multipla",
+          "indirizzo": "Via Olgettina 60, Milano"
+        },
+        {
+          "nome": "CAM SYNLAB",
+          "ruolo": "Neurologia clinica",
+          "indirizzo": "Via Martiri delle Foibe 1, Monza"
+        }
+      ],
+      "salvaEsteso": "Salva contatto",
+      "copia": "Copia",
+      "copiata": "Copiata"
+    },
+    "piede": {
+      "qualifica": "Medico chirurgo, specialista in neurologia. Laurea e specializzazione all’Università degli Studi di Milano.",
+      "ordine": "Iscrizione all’Ordine dei Medici",
+      "iva": "Partita IVA",
+      "comunicazione": "Comunicazione del sito all’Ordine",
+      "avviso": "Le informazioni di questa pagina non sostituiscono una visita medica.",
+      "immagini": "Le immagini di risonanza sono illustrative."
+    },
+    "movimento": {
+      "ferma": "Ferma le animazioni",
+      "riprendi": "Riprendi le animazioni"
+    }
+  },
+  "en": {
+    "titoloPagina": "Maira Gironi, neurologist in Milan",
+    "descrizione": "Neurologist at the Multiple Sclerosis Centre of San Raffaele Hospital, Milan. Research, conferences, publications and contacts.",
+    "menu": {
+      "profilo": "Profile",
+      "lettura": "Reading",
+      "progetti": "Projects",
+      "ricerca": "Research",
+      "contatti": "Contact"
+    },
+    "hero": {
+      "ruolo": "Neurologist in the clinic.\nResearcher in the lab.",
+      "prenota": "Book an appointment",
+      "progetti": "See projects"
+    },
+    "profilo": {
+      "titolo": "From bench to bedside.",
+      "apertura": "I specialise in multiple sclerosis at the dedicated centre of San Raffaele Hospital in Milan, where I study how the disease evolves and how it is treated.",
+      "testo": "I work in translational and clinical research and manage clinical and preclinical trials. I am a clinical neurologist at CAM SYNLAB in Monza and medical director of the SYNLAB Polidiagnostico in Milan.",
+      "percorso": "Career and training",
+      "tappe": [
+        {
+          "anno": "1994",
+          "voci": [
+            {
+              "titolo": "Degree in medicine, with honours",
+              "dove": "University of Milan",
+              "inCorso": false
+            },
+            {
+              "titolo": "Physician at CAM",
+              "dove": "Monza",
+              "inCorso": true
+            }
+          ]
+        },
+        {
+          "anno": "1998",
+          "voci": [
+            {
+              "titolo": "Residency in neurology",
+              "dove": "University of Milan",
+              "inCorso": false
+            },
+            {
+              "titolo": "Neurologist, neuroimmunology unit",
+              "dove": "San Raffaele Hospital, Milan",
+              "inCorso": true
+            }
+          ]
+        },
+        {
+          "anno": "2003",
+          "voci": [
+            {
+              "titolo": "PhD in experimental neurobiology",
+              "dove": "La Sapienza University, Rome",
+              "inCorso": false
+            }
+          ]
+        },
+        {
+          "anno": "2021",
+          "voci": [
+            {
+              "titolo": "Medical director",
+              "dove": "SYNLAB Polidiagnostico, Milan",
+              "inCorso": true
+            }
+          ]
+        }
+      ],
+      "inCorso": "ongoing"
+    },
+    "lettura": {
+      "titolo": "One slice of the brain, three readings.",
+      "modi": [
+        {
+          "nome": "MRI",
+          "testo": "In grey, every point is the strength of the signal."
+        },
+        {
+          "nome": "Contours",
+          "testo": "Contours join points of equal strength, like the lines on a topographic map."
+        },
+        {
+          "nome": "False colour",
+          "testo": "False colour gives each band of strength its own hue, so the eye separates what grey keeps blurred."
+        }
+      ],
+      "scala": "Signal scale",
+      "debole": "Weak signal",
+      "forte": "Strong signal",
+      "gruppo": "Type of reading"
+    },
+    "progetti": {
+      "titolo": "Conferences for the curious.",
+      "apertura": "Neuroscientists, philosophers, art historians and physicists at the same table.",
+      "chiudi": "Close",
+      "precedente": "Previous projects",
+      "successivo": "Next projects",
+      "quando": "When",
+      "dove": "Where",
+      "formato": "Format",
+      "ruolo": "Role",
+      "intervento": "Talk"
+    },
+    "ricerca": {
+      "titolo": "Between the brain and the immune system.",
+      "apertura": "Selected publications, most recent first.",
+      "primaAutrice": "First author",
+      "altre": "Show the others",
+      "meno": "Show fewer",
+      "elenco": "Full list on the San Raffaele website"
+    },
+    "contattiSezione": {
+      "titolo": "For an appointment, a study or a conference.",
+      "prenota": "Book",
+      "prenotaEsteso": "Book an appointment at San Raffaele Hospital",
+      "email": "Email",
+      "telefono": "Call",
+      "linkedin": "LinkedIn",
+      "salva": "Save",
+      "mappa": "Open in Maps",
+      "sedi": [
+        {
+          "nome": "San Raffaele Hospital",
+          "ruolo": "Multiple Sclerosis Centre",
+          "indirizzo": "Via Olgettina 60, Milano"
+        },
+        {
+          "nome": "CAM SYNLAB",
+          "ruolo": "Clinical neurology",
+          "indirizzo": "Via Martiri delle Foibe 1, Monza"
+        }
+      ],
+      "salvaEsteso": "Save contact",
+      "copia": "Copy",
+      "copiata": "Copied"
+    },
+    "piede": {
+      "qualifica": "Medical doctor, specialist in neurology. Degree and residency at the University of Milan.",
+      "ordine": "Medical Board registration",
+      "iva": "VAT number",
+      "comunicazione": "Website notified to the Medical Board",
+      "avviso": "The information on this page does not replace a medical examination.",
+      "immagini": "The MRI images are for illustration only."
+    },
+    "movimento": {
+      "ferma": "Pause animations",
+      "riprendi": "Resume animations"
+    }
+  },
+  "progetti": [
+    {
+      "copertina": "quadrante",
+      "it": {
+        "titolo": "Cervello e tempo: il futuro è già presente",
+        "data": "17 giugno 2026",
+        "testo": "Nel 2050 i casi di demenza nel mondo saranno circa 150 milioni. Agire su 14 fattori di rischio potrebbe ridurli del 45%. Epidemiologi, neuroscienziati e filosofi a confronto su come arrivarci.",
+        "dove": "NH Hotel Milano 2, Segrate",
+        "formato": "Corso ECM dell’Ospedale San Raffaele",
+        "ruolo": "Comitato scientifico, moderatrice e relatrice",
+        "intervento": "Supporto nutraceutico: quali basi scientifiche?"
+      },
+      "en": {
+        "titolo": "Brain and time: the future is already here",
+        "data": "17 June 2026",
+        "testo": "By 2050 there will be about 150 million cases of dementia worldwide. Acting on 14 risk factors could cut them by 45%. Epidemiologists, neuroscientists and philosophers discussed how to get there.",
+        "dove": "NH Hotel Milano 2, Segrate",
+        "formato": "Accredited medical course, San Raffaele Hospital",
+        "ruolo": "Scientific committee, chair and speaker",
+        "intervento": "Nutraceutical support: what is the scientific basis?"
+      }
+    },
+    {
+      "copertina": "assone",
+      "it": {
+        "titolo": "Sclerosi multipla: presente e futuri scenari terapeutici",
+        "data": "8 aprile 2026",
+        "testo": "L’incontro annuale sulla sclerosi multipla e le altre malattie demielinizzanti. Immunologi, neurologi e microbiologi discutono come scegliere, per ogni paziente, tra le nuove terapie.",
+        "dove": "NH Hotel Milano 2, Segrate",
+        "formato": "Corso ECM dell’Ospedale San Raffaele",
+        "ruolo": "Comitato scientifico e relatrice",
+        "intervento": "Il supporto nutraceutico contro la neuroinfiammazione"
+      },
+      "en": {
+        "titolo": "Multiple sclerosis: treatment today and tomorrow",
+        "data": "8 April 2026",
+        "testo": "The annual meeting on multiple sclerosis and other demyelinating diseases. Immunologists, neurologists and microbiologists discuss how to choose among new therapies for each patient.",
+        "dove": "NH Hotel Milano 2, Segrate",
+        "formato": "Accredited medical course, San Raffaele Hospital",
+        "ruolo": "Scientific committee and speaker",
+        "intervento": "Nutraceutical support against neuroinflammation"
+      }
+    },
+    {
+      "copertina": "orizzonte",
+      "it": {
+        "titolo": "Il paradosso della conoscenza",
+        "data": "21 gennaio 2026",
+        "testo": "Una giornata tra ignoranza e progresso: il mondo classico e l’intelligenza artificiale, la memoria del sistema immunitario e la meccanica quantistica.",
+        "dove": "Fondazione Luigi Rovati, Milano",
+        "formato": "Convegno gratuito",
+        "ruolo": "Organizzazione e moderazione",
+        "intervento": ""
+      },
+      "en": {
+        "titolo": "The paradox of knowledge",
+        "data": "21 January 2026",
+        "testo": "A day between ignorance and progress: the classical world and artificial intelligence, the memory of the immune system and quantum mechanics.",
+        "dove": "Fondazione Luigi Rovati, Milan",
+        "formato": "Free conference",
+        "ruolo": "Organiser and chair",
+        "intervento": ""
+      }
+    },
+    {
+      "copertina": "spirale",
+      "it": {
+        "titolo": "Il cervello e il tempo",
+        "data": "5 e 6 marzo 2025",
+        "testo": "L’invecchiamento cerebrale nasce dall’incontro tra geni e ambiente. Due giorni con neuroscienziati, genetisti, filosofi ed esperti di fitness e nutrizione.",
+        "dove": "NH Hotel Milano 2, Segrate",
+        "formato": "Corso ECM dell’Ospedale San Raffaele",
+        "ruolo": "Comitato scientifico",
+        "intervento": ""
+      },
+      "en": {
+        "titolo": "The brain and time",
+        "data": "5 and 6 March 2025",
+        "testo": "Brain ageing comes from the interplay of genes and environment. Two days with neuroscientists, geneticists, philosophers and experts in fitness and nutrition.",
+        "dove": "NH Hotel Milano 2, Segrate",
+        "formato": "Accredited medical course, San Raffaele Hospital",
+        "ruolo": "Scientific committee",
+        "intervento": ""
+      }
+    },
+    {
+      "copertina": "sfumature",
+      "it": {
+        "titolo": "Le infinite sfumature della coscienza",
+        "data": "12 giugno 2024",
+        "testo": "Si può essere vigili senza essere coscienti, e coscienti mentre si sogna. Neurologi, epilettologi, filosofi e psicologi cercano di spiegare la coscienza.",
+        "dove": "Università Vita-Salute San Raffaele, Segrate",
+        "formato": "Corso ECM dell’Ospedale San Raffaele",
+        "ruolo": "Comitato scientifico",
+        "intervento": ""
+      },
+      "en": {
+        "titolo": "The infinite shades of consciousness",
+        "data": "12 June 2024",
+        "testo": "You can be awake without being conscious, and conscious while you dream. Neurologists, epileptologists, philosophers and psychologists try to explain consciousness.",
+        "dove": "Vita-Salute San Raffaele University, Segrate",
+        "formato": "Accredited medical course, San Raffaele Hospital",
+        "ruolo": "Scientific committee",
+        "intervento": ""
+      }
+    },
+    {
+      "copertina": "segnale",
+      "it": {
+        "titolo": "Dolore: il sintomo che diventa malattia",
+        "data": "6 marzo 2024",
+        "testo": "Spesso il dolore è il sintomo di un’altra malattia. A volte diventa esso stesso la malattia. Un corso sulle cure possibili, oggi e domani, e sulle questioni etiche.",
+        "dove": "Università Vita-Salute San Raffaele, Segrate",
+        "formato": "Corso ECM dell’Ospedale San Raffaele",
+        "ruolo": "Comitato scientifico",
+        "intervento": ""
+      },
+      "en": {
+        "titolo": "Pain: the symptom that becomes a disease",
+        "data": "6 March 2024",
+        "testo": "Pain is often the symptom of another illness. Sometimes it becomes the illness itself. A course on possible treatments, now and in the future, and on the ethical questions.",
+        "dove": "Vita-Salute San Raffaele University, Segrate",
+        "formato": "Accredited medical course, San Raffaele Hospital",
+        "ruolo": "Scientific committee",
+        "intervento": ""
+      }
+    }
+  ],
+  "pubblicazioni": [
+    {
+      "titolo": "Extracellular vesicles in neuroinflammation",
+      "rivista": "Frontiers in Cell and Developmental Biology",
+      "anno": "2021",
+      "primaAutrice": false,
+      "link": "https://doi.org/10.3389/fcell.2020.623039"
+    },
+    {
+      "titolo": "Immune and central nervous system-related miRNAs expression profiling in monocytes of multiple sclerosis patients",
+      "rivista": "Scientific Reports",
+      "anno": "2020",
+      "primaAutrice": false,
+      "link": "https://doi.org/10.1038/s41598-020-63282-3"
+    },
+    {
+      "titolo": "A global immune deficit in Alzheimer’s disease and mild cognitive impairment disclosed by a novel data mining process",
+      "rivista": "Journal of Alzheimer’s Disease",
+      "anno": "2015",
+      "primaAutrice": true,
+      "link": "https://doi.org/10.3233/JAD-141116"
+    },
+    {
+      "titolo": "Italian validation of the 12-item multiple sclerosis walking scale",
+      "rivista": "Multiple Sclerosis International",
+      "anno": "2015",
+      "primaAutrice": false,
+      "link": "https://doi.org/10.1155/2015/540828"
+    },
+    {
+      "titolo": "Oxidative stress is differentially present in multiple sclerosis courses, early evident, and unrelated to treatment",
+      "rivista": "Journal of Immunology Research",
+      "anno": "2014",
+      "primaAutrice": true,
+      "link": "https://doi.org/10.1155/2014/961863"
+    },
+    {
+      "titolo": "The peripheral network between oxidative stress and inflammation in multiple sclerosis",
+      "rivista": "European Journal of Inflammation",
+      "anno": "2014",
+      "primaAutrice": true,
+      "link": "https://unifind.unisr.it/resource/item/233679"
+    },
+    {
+      "titolo": "Immunological markers in multiple sclerosis",
+      "rivista": "Neurological Sciences",
+      "anno": "2000",
+      "primaAutrice": true,
+      "link": "https://unifind.unisr.it/resource/item/256162"
+    }
+  ]
+}

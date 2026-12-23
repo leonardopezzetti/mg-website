@@ -1,0 +1,229 @@
+@import "tailwindcss" source("./");
+
+/*
+  Colours come from the Klüver-Barrera stain used on nerve tissue:
+  Luxol fast blue for myelin, cresyl violet for neurons.
+*/
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-ink: #1d1d1f;
+  --color-graphite: #56565b;
+  --color-fog: #f5f5f7;
+  --color-line: #d2d2d7;
+  --color-luxol: #0a5bd0;
+  --color-luxol-deep: #084aab;
+  --color-cresyl: #5f3dab;
+  --breakpoint-md: 52rem;
+  --breakpoint-lg: 64rem;
+}
+
+@layer base {
+  :root {
+    --edge: max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right), calc(50vw - 35rem));
+    --track-text: -0.004em;
+    --name: 0.384;
+    --name-line: 0.187;
+  }
+  /* Apple devices already carry SF Pro, everyone else gets Inter, which is a little wider */
+  .apple {
+    --font-sans: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --track-text: -0.004em;
+    --name: 0.41;
+    --name-line: 0.2;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: env(safe-area-inset-top);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: #fff;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-luxol);
+    outline-offset: 3px;
+  }
+  section:focus {
+    outline: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    padding-inline: var(--edge);
+  }
+
+  /* Type scale: one family, three weights, tight at display sizes */
+  .t-name {
+    font-weight: 700;
+    /* sized from the text column, so the name always runs edge to edge */
+    font-size: min(calc((100vw - 2 * var(--edge)) * var(--name)), 12.5rem);
+    line-height: 0.87;
+    white-space: nowrap;
+    letter-spacing: -0.034em;
+    margin-left: -0.058em;
+  }
+  @media (width >= 52rem) {
+    .t-name {
+      font-size: calc((100vw - 2 * var(--edge)) * var(--name-line));
+    }
+  }
+  .t-section {
+    font-weight: 700;
+    font-size: clamp(2.375rem, 10.6vw, 5rem);
+    line-height: 1.04;
+    letter-spacing: -0.021em;
+    text-wrap: balance;
+  }
+  .t-lead {
+    font-weight: 500;
+    font-size: clamp(1.5rem, 6.3vw, 1.875rem);
+    line-height: 1.24;
+    letter-spacing: -0.008em;
+    text-wrap: pretty;
+  }
+  .t-body {
+    font-size: 1.1875rem;
+    line-height: 1.47;
+    letter-spacing: var(--track-text);
+    text-wrap: pretty;
+  }
+  .t-row {
+    font-weight: 500;
+    font-size: 1.1875rem;
+    line-height: 1.32;
+    letter-spacing: 0;
+    text-wrap: pretty;
+  }
+  .t-meta {
+    font-size: 1rem;
+    line-height: 1.4;
+    letter-spacing: var(--track-text);
+    color: var(--color-graphite);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.125rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 1.0625rem;
+    letter-spacing: 0;
+    transition: background-color 0.2s, transform 0.2s;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-solid {
+    color: #fff;
+    background: var(--color-luxol);
+  }
+  .btn-quiet {
+    color: var(--color-luxol);
+    background: color-mix(in srgb, var(--color-luxol) 9%, transparent);
+  }
+  @media (hover: hover) {
+    .btn-solid:hover {
+      background: var(--color-luxol-deep);
+    }
+    .btn-quiet:hover {
+      background: color-mix(in srgb, var(--color-luxol) 15%, transparent);
+    }
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  .link {
+    color: var(--color-luxol);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color 0.2s;
+  }
+
+  .glass {
+    background: rgb(255 255 255 / 0.78);
+    -webkit-backdrop-filter: blur(22px) saturate(1.7);
+    backdrop-filter: blur(22px) saturate(1.7);
+  }
+
+  /* Horizontal shelf of projects, starts on the same left edge as the text */
+  .shelf {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-inline: var(--edge);
+    scroll-padding-inline: var(--edge);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .shelf::-webkit-scrollbar {
+    display: none;
+  }
+  .shelf > li {
+    flex: none;
+    width: min(76vw, 19.5rem);
+    scroll-snap-align: start;
+  }
+
+  /* Nerve fibre */
+  .sheath rect {
+    fill: none;
+    stroke: var(--color-luxol);
+    stroke-width: 1.7;
+    stroke-dasharray: 420 0;
+    transition: stroke-dasharray 0.7s cubic-bezier(0.3, 0, 0.2, 1), stroke-opacity 0.6s, fill-opacity 0.6s;
+  }
+  .sheath rect:first-child {
+    fill: var(--color-luxol);
+    fill-opacity: 0.07;
+  }
+  .fibre[data-state="danneggiata"] .sheath[data-hurt="true"] rect {
+    stroke-dasharray: 5 13;
+    stroke-opacity: 0.42;
+    fill-opacity: 0;
+  }
+  .fibre[data-state="danneggiata"] .sheath[data-hurt="true"] rect:nth-child(1) {
+    stroke-opacity: 0.2;
+    stroke-dasharray: 3 26;
+  }
+  .fibre[data-state="danneggiata"] .sheath[data-hurt="true"] rect:nth-child(2) {
+    stroke-opacity: 0.3;
+    stroke-dasharray: 9 24;
+  }
+  .fibre [data-part="charge"],
+  .fibre [data-part="spark"] {
+    opacity: 0;
+  }
+}
+
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+}
